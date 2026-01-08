@@ -1,0 +1,28 @@
+User-agent: *
+Disallow: 
+{ 
+        id: 1, text: 'I', type: 'standard', 
+        leftConn: null, rightConn: 1 
+      },
+      { 
+        id: 2, text: 'really', type: 'mystery', hidden: true, 
+        leftConn: 1, rightConn: 2 
+      }, 
+      { 
+        id: 3, text: 'love', type: 'mirror', original: 'love', opposite: 'hate',
+        leftConn: 2, rightConn: 3 
+      }, 
+      { 
+        id: 4, text: 'pizza', type: 'transformer',
+        forms: ['pizza', 'pizzas', 'PIZZA!'], 
+        connCycle: [
+          [3, 4],
+          [3, 1],
+          [3, 2]
+        ],
+        leftConn: 3, rightConn: 4 
+      }, 
+      { 
+        id: 5, text: '.', static: true, 
+        leftConn: 4, rightConn: null 
+      }
